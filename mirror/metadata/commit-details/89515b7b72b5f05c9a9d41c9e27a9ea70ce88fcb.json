@@ -1,0 +1,101 @@
+{
+  "author": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/5260178?v=4",
+    "events_url": "https://api.github.com/users/kayon/events{/privacy}",
+    "followers_url": "https://api.github.com/users/kayon/followers",
+    "following_url": "https://api.github.com/users/kayon/following{/other_user}",
+    "gists_url": "https://api.github.com/users/kayon/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/kayon",
+    "id": 5260178,
+    "login": "kayon",
+    "node_id": "MDQ6VXNlcjUyNjAxNzg=",
+    "organizations_url": "https://api.github.com/users/kayon/orgs",
+    "received_events_url": "https://api.github.com/users/kayon/received_events",
+    "repos_url": "https://api.github.com/users/kayon/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/kayon/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/kayon/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/kayon",
+    "user_view_type": "public"
+  },
+  "comments_url": "https://api.github.com/repos/bufanyun/iploc/commits/89515b7b72b5f05c9a9d41c9e27a9ea70ce88fcb/comments",
+  "commit": {
+    "author": {
+      "date": "2018-05-15T06:00:02Z",
+      "email": "kayon.hu@gmail.com",
+      "name": "kayon"
+    },
+    "comment_count": 0,
+    "committer": {
+      "date": "2018-05-15T06:00:02Z",
+      "email": "kayon.hu@gmail.com",
+      "name": "kayon"
+    },
+    "message": "commit",
+    "tree": {
+      "sha": "3f2164728906da39c84b985d884731704ad4910d",
+      "url": "https://api.github.com/repos/bufanyun/iploc/git/trees/3f2164728906da39c84b985d884731704ad4910d"
+    },
+    "url": "https://api.github.com/repos/bufanyun/iploc/git/commits/89515b7b72b5f05c9a9d41c9e27a9ea70ce88fcb",
+    "verification": {
+      "payload": null,
+      "reason": "unsigned",
+      "signature": null,
+      "verified": false,
+      "verified_at": null
+    }
+  },
+  "committer": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/5260178?v=4",
+    "events_url": "https://api.github.com/users/kayon/events{/privacy}",
+    "followers_url": "https://api.github.com/users/kayon/followers",
+    "following_url": "https://api.github.com/users/kayon/following{/other_user}",
+    "gists_url": "https://api.github.com/users/kayon/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/kayon",
+    "id": 5260178,
+    "login": "kayon",
+    "node_id": "MDQ6VXNlcjUyNjAxNzg=",
+    "organizations_url": "https://api.github.com/users/kayon/orgs",
+    "received_events_url": "https://api.github.com/users/kayon/received_events",
+    "repos_url": "https://api.github.com/users/kayon/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/kayon/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/kayon/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/kayon",
+    "user_view_type": "public"
+  },
+  "files": [
+    {
+      "additions": 5,
+      "blob_url": "https://github.com/bufanyun/iploc/blob/89515b7b72b5f05c9a9d41c9e27a9ea70ce88fcb/README.md",
+      "changes": 10,
+      "contents_url": "https://api.github.com/repos/bufanyun/iploc/contents/README.md?ref=89515b7b72b5f05c9a9d41c9e27a9ea70ce88fcb",
+      "deletions": 5,
+      "filename": "README.md",
+      "patch": "@@ -46,16 +46,16 @@ func main() {\n }\t\n ```\n \n-### 快捷方法\n-####Find(qqwrySrc, ip string) (*Detail, error)\n+#### 快捷方法\n+##### Find(qqwrySrc, ip string) (*Detail, error)\n `iploc.Find` 使用 `OpenWithoutIndexes`\n \n #### 初始化\n-####Open(qqwrySrc string) (*Locator, error)\n+##### Open(qqwrySrc string) (*Locator, error)\n \n `iploc.Open` 缓存并索引，生成索引需要耗时500毫秒左右，但会带来更高的查询性能\n \n-####OpenWithoutIndexes(qqwrySrc string) (*Locator, error)\n+##### OpenWithoutIndexes(qqwrySrc string) (*Locator, error)\n \n `iploc.OpenWithoutIndexes` 只读取文件头做简单检查，无索引\n \n@@ -110,7 +110,7 @@ $ iploc-gen /path/qqwry.dat\n \n 编译后的二进制没有 `qqwry.dat` 依赖，不需要再带着 `qqwry.dat` 一起打包了\n \n-####示例\n+##### 示例\n \n 到项目目录 `$GOPATH/src/myproject/` 中\n ",
+      "raw_url": "https://github.com/bufanyun/iploc/raw/89515b7b72b5f05c9a9d41c9e27a9ea70ce88fcb/README.md",
+      "sha": "bfcdb8dbe3227150b10ef3d60db88b96cd7af1ba",
+      "status": "modified"
+    }
+  ],
+  "html_url": "https://github.com/bufanyun/iploc/commit/89515b7b72b5f05c9a9d41c9e27a9ea70ce88fcb",
+  "node_id": "MDY6Q29tbWl0NTg4OTM0MjAxOjg5NTE1YjdiNzJiNWYwNWM5YTlkNDFjOWUyN2E5ZWE3MGNlODhmY2I=",
+  "parents": [
+    {
+      "html_url": "https://github.com/bufanyun/iploc/commit/419a00f653810a5c04b2b901b0a05f949b5cf647",
+      "sha": "419a00f653810a5c04b2b901b0a05f949b5cf647",
+      "url": "https://api.github.com/repos/bufanyun/iploc/commits/419a00f653810a5c04b2b901b0a05f949b5cf647"
+    }
+  ],
+  "sha": "89515b7b72b5f05c9a9d41c9e27a9ea70ce88fcb",
+  "stats": {
+    "additions": 5,
+    "deletions": 5,
+    "total": 10
+  },
+  "url": "https://api.github.com/repos/bufanyun/iploc/commits/89515b7b72b5f05c9a9d41c9e27a9ea70ce88fcb"
+}

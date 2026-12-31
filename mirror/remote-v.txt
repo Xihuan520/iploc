@@ -1,0 +1,4 @@
+origin	https://github.com/bufanyun/iploc.git (fetch)
+origin	https://github.com/bufanyun/iploc.git (push)
+target	https://github.com/Xihuan520/iploc.git (fetch)
+target	https://github.com/Xihuan520/iploc.git (push)

@@ -1,0 +1,101 @@
+{
+  "author": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/5260178?v=4",
+    "events_url": "https://api.github.com/users/kayon/events{/privacy}",
+    "followers_url": "https://api.github.com/users/kayon/followers",
+    "following_url": "https://api.github.com/users/kayon/following{/other_user}",
+    "gists_url": "https://api.github.com/users/kayon/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/kayon",
+    "id": 5260178,
+    "login": "kayon",
+    "node_id": "MDQ6VXNlcjUyNjAxNzg=",
+    "organizations_url": "https://api.github.com/users/kayon/orgs",
+    "received_events_url": "https://api.github.com/users/kayon/received_events",
+    "repos_url": "https://api.github.com/users/kayon/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/kayon/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/kayon/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/kayon",
+    "user_view_type": "public"
+  },
+  "comments_url": "https://api.github.com/repos/bufanyun/iploc/commits/bda3e968a7940973e7597c1df8c2d56045c991dd/comments",
+  "commit": {
+    "author": {
+      "date": "2020-03-12T10:56:52Z",
+      "email": "kayon.hu@gmail.com",
+      "name": "kayon"
+    },
+    "comment_count": 0,
+    "committer": {
+      "date": "2020-03-12T10:56:52Z",
+      "email": "kayon.hu@gmail.com",
+      "name": "kayon"
+    },
+    "message": "修复更新下载",
+    "tree": {
+      "sha": "ed30909b152bb47cfa71e5d0d402969435475cc1",
+      "url": "https://api.github.com/repos/bufanyun/iploc/git/trees/ed30909b152bb47cfa71e5d0d402969435475cc1"
+    },
+    "url": "https://api.github.com/repos/bufanyun/iploc/git/commits/bda3e968a7940973e7597c1df8c2d56045c991dd",
+    "verification": {
+      "payload": null,
+      "reason": "unsigned",
+      "signature": null,
+      "verified": false,
+      "verified_at": null
+    }
+  },
+  "committer": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/5260178?v=4",
+    "events_url": "https://api.github.com/users/kayon/events{/privacy}",
+    "followers_url": "https://api.github.com/users/kayon/followers",
+    "following_url": "https://api.github.com/users/kayon/following{/other_user}",
+    "gists_url": "https://api.github.com/users/kayon/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/kayon",
+    "id": 5260178,
+    "login": "kayon",
+    "node_id": "MDQ6VXNlcjUyNjAxNzg=",
+    "organizations_url": "https://api.github.com/users/kayon/orgs",
+    "received_events_url": "https://api.github.com/users/kayon/received_events",
+    "repos_url": "https://api.github.com/users/kayon/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/kayon/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/kayon/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/kayon",
+    "user_view_type": "public"
+  },
+  "files": [
+    {
+      "additions": 0,
+      "blob_url": "https://github.com/bufanyun/iploc/blob/bda3e968a7940973e7597c1df8c2d56045c991dd/.travis.yml",
+      "changes": 1,
+      "contents_url": "https://api.github.com/repos/bufanyun/iploc/contents/.travis.yml?ref=bda3e968a7940973e7597c1df8c2d56045c991dd",
+      "deletions": 1,
+      "filename": ".travis.yml",
+      "patch": "@@ -1,7 +1,6 @@\n language: go\n go:\n   - 1.9\n-  - 1.10.x\n install:\n   - go get -u github.com/spf13/pflag\n   - go get -u golang.org/x/text/transform",
+      "raw_url": "https://github.com/bufanyun/iploc/raw/bda3e968a7940973e7597c1df8c2d56045c991dd/.travis.yml",
+      "sha": "e54e1d09380fc93e7b36528d4ef321120e1c650e",
+      "status": "modified"
+    }
+  ],
+  "html_url": "https://github.com/bufanyun/iploc/commit/bda3e968a7940973e7597c1df8c2d56045c991dd",
+  "node_id": "MDY6Q29tbWl0NTg4OTM0MjAxOmJkYTNlOTY4YTc5NDA5NzNlNzU5N2MxZGY4YzJkNTYwNDVjOTkxZGQ=",
+  "parents": [
+    {
+      "html_url": "https://github.com/bufanyun/iploc/commit/ab8220758225928612b6cb0075f450267f2bc109",
+      "sha": "ab8220758225928612b6cb0075f450267f2bc109",
+      "url": "https://api.github.com/repos/bufanyun/iploc/commits/ab8220758225928612b6cb0075f450267f2bc109"
+    }
+  ],
+  "sha": "bda3e968a7940973e7597c1df8c2d56045c991dd",
+  "stats": {
+    "additions": 0,
+    "deletions": 1,
+    "total": 1
+  },
+  "url": "https://api.github.com/repos/bufanyun/iploc/commits/bda3e968a7940973e7597c1df8c2d56045c991dd"
+}

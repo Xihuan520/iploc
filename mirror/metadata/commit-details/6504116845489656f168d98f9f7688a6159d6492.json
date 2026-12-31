@@ -1,0 +1,101 @@
+{
+  "author": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/5260178?v=4",
+    "events_url": "https://api.github.com/users/kayon/events{/privacy}",
+    "followers_url": "https://api.github.com/users/kayon/followers",
+    "following_url": "https://api.github.com/users/kayon/following{/other_user}",
+    "gists_url": "https://api.github.com/users/kayon/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/kayon",
+    "id": 5260178,
+    "login": "kayon",
+    "node_id": "MDQ6VXNlcjUyNjAxNzg=",
+    "organizations_url": "https://api.github.com/users/kayon/orgs",
+    "received_events_url": "https://api.github.com/users/kayon/received_events",
+    "repos_url": "https://api.github.com/users/kayon/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/kayon/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/kayon/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/kayon",
+    "user_view_type": "public"
+  },
+  "comments_url": "https://api.github.com/repos/bufanyun/iploc/commits/6504116845489656f168d98f9f7688a6159d6492/comments",
+  "commit": {
+    "author": {
+      "date": "2020-03-11T17:42:36Z",
+      "email": "kayon.hu@gmail.com",
+      "name": "kayon"
+    },
+    "comment_count": 0,
+    "committer": {
+      "date": "2020-03-11T17:42:36Z",
+      "email": "kayon.hu@gmail.com",
+      "name": "kayon"
+    },
+    "message": "修复更新下载",
+    "tree": {
+      "sha": "9e16400138d98663c4803368b66f77e31035a6ad",
+      "url": "https://api.github.com/repos/bufanyun/iploc/git/trees/9e16400138d98663c4803368b66f77e31035a6ad"
+    },
+    "url": "https://api.github.com/repos/bufanyun/iploc/git/commits/6504116845489656f168d98f9f7688a6159d6492",
+    "verification": {
+      "payload": null,
+      "reason": "unsigned",
+      "signature": null,
+      "verified": false,
+      "verified_at": null
+    }
+  },
+  "committer": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/5260178?v=4",
+    "events_url": "https://api.github.com/users/kayon/events{/privacy}",
+    "followers_url": "https://api.github.com/users/kayon/followers",
+    "following_url": "https://api.github.com/users/kayon/following{/other_user}",
+    "gists_url": "https://api.github.com/users/kayon/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/kayon",
+    "id": 5260178,
+    "login": "kayon",
+    "node_id": "MDQ6VXNlcjUyNjAxNzg=",
+    "organizations_url": "https://api.github.com/users/kayon/orgs",
+    "received_events_url": "https://api.github.com/users/kayon/received_events",
+    "repos_url": "https://api.github.com/users/kayon/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/kayon/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/kayon/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/kayon",
+    "user_view_type": "public"
+  },
+  "files": [
+    {
+      "additions": 17,
+      "blob_url": "https://github.com/bufanyun/iploc/blob/6504116845489656f168d98f9f7688a6159d6492/cmd%2Fiploc-fetch%2Fiploc-fetch.go",
+      "changes": 27,
+      "contents_url": "https://api.github.com/repos/bufanyun/iploc/contents/cmd%2Fiploc-fetch%2Fiploc-fetch.go?ref=6504116845489656f168d98f9f7688a6159d6492",
+      "deletions": 10,
+      "filename": "cmd/iploc-fetch/iploc-fetch.go",
+      "patch": "@@ -9,20 +9,20 @@ import (\n \t\"io/ioutil\"\n \t\"net/http\"\n \t\"os\"\n-\t\"strconv\"\n \n \tflag \"github.com/spf13/pflag\"\n \t\"golang.org/x/text/encoding/simplifiedchinese\"\n \t\"golang.org/x/text/transform\"\n )\n \n const (\n+\tuserAgent    = \"Mozilla/3.0 (compatible; Indy Library)\"\n \turlCopywrite = \"http://update.cz88.net/ip/copywrite.rar\"\n \turlQqwryDat  = \"http://update.cz88.net/ip/qqwry.rar\"\n )\n \n var (\n-\toutputFile string\n+\toutputFile  string\n \tquiet, help bool\n \n \tfileSize  uint64\n@@ -45,16 +45,13 @@ func (w *FetchWriter) progress() {\n }\n \n func fetch(key uint32) error {\n-\tresp, err := http.Get(urlQqwryDat)\n+\tresp, err := newRequest(urlQqwryDat)\n \tif err != nil {\n \t\treturn err\n \t}\n \tdefer resp.Body.Close()\n-\tsize, err := strconv.ParseUint(resp.Header.Get(\"Content-Length\"), 10, 32)\n-\tif err != nil {\n-\t\treturn err\n-\t}\n-\tif size != fileSize {\n+\n+\tif uint64(resp.ContentLength) != fileSize {\n \t\treturn fmt.Errorf(\"the file size of the agreement is different\")\n \t}\n \n@@ -113,7 +110,7 @@ func init() {\n }\n \n func main() {\n-\tresp, err := http.Get(urlCopywrite)\n+\tresp, err := newRequest(urlCopywrite)\n \tif err != nil {\n \t\tfmt.Fprintf(os.Stderr, err.Error())\n \t\tos.Exit(1)\n@@ -137,6 +134,16 @@ func main() {\n \tfatal(fetch(key))\n }\n \n+func newRequest(urls string) (*http.Response, error) {\n+\treq, err := http.NewRequest(\"GET\", urls, nil)\n+\tif err != nil {\n+\t\treturn nil, err\n+\t}\n+\treq.Header.Set(\"User-Agent\", userAgent)\n+\tclient := &http.Client{}\n+\treturn client.Do(req)\n+}\n+\n func readVersion(p []byte) []byte {\n \tvar start = 24\n \tvar end int\n@@ -170,7 +177,7 @@ func toUTF8(s []byte) (b []byte) {\n \n func fatal(err error) {\n \tif err != nil {\n-\t\tfmt.Fprintf(os.Stderr, err.Error() + \"\\n\")\n+\t\tfmt.Fprintf(os.Stderr, err.Error()+\"\\n\")\n \t\tos.Exit(1)\n \t}\n }",
+      "raw_url": "https://github.com/bufanyun/iploc/raw/6504116845489656f168d98f9f7688a6159d6492/cmd%2Fiploc-fetch%2Fiploc-fetch.go",
+      "sha": "57fade221e7f644a464d9393082f77e28d1d109f",
+      "status": "modified"
+    }
+  ],
+  "html_url": "https://github.com/bufanyun/iploc/commit/6504116845489656f168d98f9f7688a6159d6492",
+  "node_id": "MDY6Q29tbWl0NTg4OTM0MjAxOjY1MDQxMTY4NDU0ODk2NTZmMTY4ZDk4ZjlmNzY4OGE2MTU5ZDY0OTI=",
+  "parents": [
+    {
+      "html_url": "https://github.com/bufanyun/iploc/commit/e279c2dd95c091f9995ff7360e98998cd7a07082",
+      "sha": "e279c2dd95c091f9995ff7360e98998cd7a07082",
+      "url": "https://api.github.com/repos/bufanyun/iploc/commits/e279c2dd95c091f9995ff7360e98998cd7a07082"
+    }
+  ],
+  "sha": "6504116845489656f168d98f9f7688a6159d6492",
+  "stats": {
+    "additions": 17,
+    "deletions": 10,
+    "total": 27
+  },
+  "url": "https://api.github.com/repos/bufanyun/iploc/commits/6504116845489656f168d98f9f7688a6159d6492"
+}

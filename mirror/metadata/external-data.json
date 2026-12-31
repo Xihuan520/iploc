@@ -1,0 +1,12 @@
+{
+  "attempts": [
+    {
+      "url": "http://update.cz88.net/ip/copywrite.rar",
+      "status": "failed",
+      "path": "/home/user/iploc-mirror-20270101/assets/external/raw/copywrite-20270101013325.rar",
+      "size": 0,
+      "error": "curl: (22) The requested URL returned error: 404",
+      "attempted_at": "2026-12-31T17:33:26.423887+00:00"
+    }
+  ]
+}
