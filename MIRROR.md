@@ -2,11 +2,11 @@
 
 - 上游：<https://github.com/bufanyun/iploc>
 - 目标：<https://github.com/Xihuan520/iploc>
-- 镜像生成时间（UTC）：2026-12-31T17:36:40.640721+00:00
+- 镜像生成时间（UTC）：2026-12-31T17:38:27.898977+00:00
 - 当前分支：`master`
-- 当前提交：`66efd4b3def89259e4b162bd1b8741e1f0bacbbc`
+- 当前提交：`2704c68364ffbf38c8b39cb45601783b3de1d3b7`
 - 上游分支提交：`bda3e968a7940973e7597c1df8c2d56045c991dd`
-- 提交总数：28
+- 提交总数：29
 - 许可证：BSD-3-Clause（以上游 `LICENSE` 为准）
 
 ## 镜像范围
