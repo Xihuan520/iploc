@@ -566,6 +566,18 @@ bash scripts/iploc-full-mirror.sh
 
 
 def verify(args: argparse.Namespace) -> int:
+    def is_ancestor(source_sha: str, target_sha: str) -> bool:
+        if source_sha == target_sha:
+            return True
+        if not args.git_dir:
+            return False
+        p = subprocess.run(
+            ["git", "--git-dir", args.git_dir, "merge-base", "--is-ancestor", source_sha, target_sha],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return p.returncode == 0
+
     report = {
         "verified_at": now_iso(),
         "upstream": args.up,
@@ -602,14 +614,22 @@ def verify(args: argparse.Namespace) -> int:
     # branches and generated mirror tags.  The completeness requirement is that
     # every upstream head/tag SHA is present in the target.
     missing = []
+    non_ancestors = []
     for ref, sha in source_refs.items():
-        if target_refs.get(ref) != sha:
-            missing.append({"ref": ref, "source_sha": sha, "target_sha": target_refs.get(ref)})
-    report["missing_or_divergent_upstream_refs"] = missing
+        target_sha = target_refs.get(ref)
+        if target_sha is None:
+            missing.append({"ref": ref, "source_sha": sha, "target_sha": None})
+        elif not is_ancestor(sha, target_sha):
+            non_ancestors.append({"ref": ref, "source_sha": sha, "target_sha": target_sha})
+    report["missing_upstream_refs"] = missing
+    report["upstream_refs_not_ancestors"] = non_ancestors
     report["target_extra_refs"] = sorted(set(target_refs) - set(source_refs))
-    report["remote_refs_match"] = not missing
+    report["remote_refs_complete"] = not missing and not non_ancestors
+    report["remote_refs_match"] = report["remote_refs_complete"]
     if missing:
-        report["errors"].append(f"{len(missing)} upstream refs missing or divergent in target")
+        report["errors"].append(f"{len(missing)} upstream refs missing in target")
+    if non_ancestors:
+        report["errors"].append(f"{len(non_ancestors)} upstream refs are not ancestors of target")
 
     release_json = Path(args.release_json)
     if release_json.exists():
@@ -658,6 +678,7 @@ def main() -> int:
     v.add_argument("--tag", required=True)
     v.add_argument("--remote-refs", required=True)
     v.add_argument("--local-refs", required=True)
+    v.add_argument("--git-dir")
     v.add_argument("--release-json", required=True)
     v.add_argument("--output", required=True)
     v.add_argument("--bundle-rc", type=int, default=0)

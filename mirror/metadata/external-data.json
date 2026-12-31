@@ -3,10 +3,10 @@
     {
       "url": "http://update.cz88.net/ip/copywrite.rar",
       "status": "failed",
-      "path": "/home/user/iploc-mirror-20270101/assets/external/raw/copywrite-20270101013754.rar",
+      "path": "/home/user/iploc-mirror-20270101/assets/external/raw/copywrite-20270101014033.rar",
       "size": 0,
       "error": "curl: (22) The requested URL returned error: 404",
-      "attempted_at": "2026-12-31T17:37:54.999246+00:00"
+      "attempted_at": "2026-12-31T17:40:33.878188+00:00"
     }
   ]
 }
