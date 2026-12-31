@@ -2,11 +2,11 @@
 
 - 上游：<https://github.com/bufanyun/iploc>
 - 目标：<https://github.com/Xihuan520/iploc>
-- 镜像生成时间（UTC）：2026-12-31T17:34:01.964945+00:00
+- 镜像生成时间（UTC）：2026-12-31T17:36:40.640721+00:00
 - 当前分支：`master`
-- 当前提交：`bda3e968a7940973e7597c1df8c2d56045c991dd`
+- 当前提交：`66efd4b3def89259e4b162bd1b8741e1f0bacbbc`
 - 上游分支提交：`bda3e968a7940973e7597c1df8c2d56045c991dd`
-- 提交总数：27
+- 提交总数：28
 - 许可证：BSD-3-Clause（以上游 `LICENSE` 为准）
 
 ## 镜像范围
@@ -26,7 +26,7 @@
 | 附件 URL | 0 |
 | 成功获取附件 | 0 |
 | 附件失败 | 0 |
-| 外部链接文件 | 39 |
+| 外部链接文件 | 43 |
 
 > 上游仓库当前关闭 Issues（`has_issues=false`），因此没有可迁移的 Issue 讨论；如未来开启或存在历史 PR，脚本会归档到 `mirror/issues/`、`mirror/pulls/` 和 `mirror/comments/`。
 
